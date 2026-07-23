@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parábola — Gerador de Folhas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { navy: '#103B78', ink: '#172B4D', mist: '#EAF4FF', coral: '#F47B5F' } } } };
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/worksheet-B35dpng6.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="stylesheet" crossorigin href="./assets/worksheet-C78qVC3U.css">
+</head>
+<body class="bg-[#EEF2F7] font-sans text-ink">
+  <header class="no-print sticky top-0 z-20 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <div class="flex items-center gap-3">
+        <a href="./index.html" class="grid h-10 w-10 place-items-center rounded-xl bg-navy text-white" aria-label="Voltar ao Inclina">←</a>
+        <div><h1 class="font-extrabold">Gerador de folhas</h1><p class="text-xs text-slate-500">Crie, confira e imprima sua atividade.</p></div>
+      </div>
+      <div class="flex flex-wrap items-end gap-2">
+        <label class="control-label">Questões
+          <select id="countSelect" class="control"><option>4</option><option>6</option><option>8</option><option selected>10</option></select>
+        </label>
+        <label class="control-label">Nível
+          <select id="levelSelect" class="control">
+            <option value="basic">Básico</option>
+            <option value="mixed" selected>Misto</option>
+            <option value="challenge">Desafio</option>
+          </select>
+        </label>
+        <label class="control-label">Orientação
+          <select id="orientationSelect" class="control">
+            <option value="portrait">Retrato</option>
+            <option value="landscape">Paisagem</option>
+          </select>
+        </label>
+        <button id="generateBtn" class="action secondary">↻ Nova folha</button>
+        <button id="answersBtn" class="action secondary">Mostrar gabarito</button>
+        <button id="printBtn" class="action primary">Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto my-5 w-[min(1120px,calc(100%-24px))]">
+    <section id="sheet" class="sheet">
+      <div class="sheet-title">FUNÇÃO QUADRÁTICA — ANALISE E CONSTRUA O GRÁFICO</div>
+      <div class="student-line">
+        <span>Nome: <b class="write-line"></b></span>
+        <span>Turma: <b class="write-line short"></b></span>
+        <span>Data: <b class="write-line short"></b></span>
+      </div>
+      <p class="instructions"><strong>Instruções:</strong> Para cada função, determine os coeficientes, as raízes e o vértice. Em seguida, construa a parábola no plano cartesiano.</p>
+      <div id="questions" class="question-pages"></div>
+      <div class="sheet-tip"><strong>Dica:</strong> Calcule \(\Delta=b^2-4ac\). Depois use \(x=\frac{-b\pm\sqrt{\Delta}}{2a}\) e \(x_v=\frac{-b}{2a}\).</div>
+    </section>
+  </main>
+</body>
+</html>
