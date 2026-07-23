@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Laboratório interativo para aprender função quadrática, raízes, vértice e concavidade." />
+  <title>Parábola — Laboratório de Função Quadrática</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#183153',
+            cream: '#FFFDF7',
+            coral: '#F47B5F',
+            teal: '#18A999',
+            sun: '#F4C95D',
+            mist: '#EAF6F4'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 18px 50px rgba(24, 49, 83, .10)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' },
+      startup: { typeset: true }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen bg-cream text-ink antialiased">
+  <div class="fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="blob blob-one"></div>
+    <div class="blob blob-two"></div>
+  </div>
+
+  <header class="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 lg:px-8">
+    <a href="#" class="flex items-center gap-3" aria-label="Inclina, início">
+      <span class="grid h-10 w-10 place-items-center rounded-2xl bg-ink text-white shadow-lg">
+        <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+          <path d="M4 17 10 11l4 3 6-8"/><path d="M17 6h3v3"/>
+        </svg>
+      </span>
+      <span>
+        <strong class="block text-lg leading-none">Parábola</strong>
+        <small class="text-xs font-medium text-ink/55">Função quadrática, sem mistério.</small>
+      </span>
+    </a>
+    <div class="flex items-center gap-2">
+      <a href="./worksheet.html" class="rounded-full border border-ink/10 bg-white px-4 py-2.5 text-xs font-bold shadow-sm transition hover:bg-mist">Gerar folha</a>
+      <div class="flex items-center gap-2 rounded-full border border-ink/10 bg-white/80 p-1.5 pr-4 shadow-sm backdrop-blur">
+        <span class="grid h-9 w-9 place-items-center rounded-full bg-sun/40 text-sm font-extrabold" id="score">0</span>
+        <span class="text-xs font-semibold"><span id="streak">0</span> acertos</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-5 pb-14 lg:px-8">
+    <section class="mb-8 grid items-end gap-6 lg:grid-cols-[1fr_auto]">
+      <div>
+        <span class="mb-3 inline-flex items-center gap-2 rounded-full bg-mist px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-teal">
+          <span class="h-2 w-2 rounded-full bg-teal"></span> Laboratório interativo
+        </span>
+        <h1 class="max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
+          Veja a <span class="scribble">parábola</span> acontecer.
+        </h1>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink/65 sm:text-lg">
+          Descubra como <strong class="text-ink">f(x) = ax² + bx + c</strong> determina a concavidade, as raízes e o vértice de uma parábola.
+        </p>
+      </div>
+      <button id="conceptBtn" class="group flex items-center gap-3 rounded-2xl border border-ink/10 bg-white px-4 py-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-sun/30 text-xl">💡</span>
+        <span><small class="block text-xs text-ink/50">Precisa relembrar?</small><strong class="text-sm">Resumo em 1 minuto</strong></span>
+      </button>
+    </section>
+
+    <section class="grid gap-6 xl:grid-cols-[340px_1fr]">
+      <aside class="rounded-[28px] border border-white bg-white/90 p-5 shadow-card backdrop-blur">
+        <div class="mb-5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-teal">Desafio <span id="roundNumber">1</span></p>
+            <h2 id="modeTitle" class="mt-1 text-xl font-extrabold">Decifre a parábola</h2>
+          </div>
+          <span id="difficulty" class="rounded-full bg-mist px-3 py-1 text-xs font-bold text-teal">Aquecimento</span>
+        </div>
+
+        <div class="mb-5 rounded-2xl bg-[#F7F8FA] p-4">
+          <p id="prompt" class="text-sm leading-relaxed text-ink/75"></p>
+        </div>
+
+        <form id="answerForm" class="space-y-4" novalidate>
+          <div id="functionField">
+            <label for="functionAnswer" class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink/55">Função da parábola</label>
+            <div class="answer-wrap">
+              <span class="formula-prefix">\(f(x)=\)</span>
+              <input id="functionAnswer" autocomplete="off" placeholder="Ex.: x² - 4x + 3" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div id="aField">
+              <label for="aAnswer" class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink/55">Coeficiente a</label>
+              <input id="aAnswer" class="answer-input" inputmode="decimal" autocomplete="off" placeholder="Ex.: 1" />
+            </div>
+            <div id="bField">
+              <label for="bAnswer" class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink/55">Coeficiente b</label>
+              <input id="bAnswer" class="answer-input" inputmode="decimal" autocomplete="off" placeholder="Ex.: -4" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div id="cField">
+              <label for="cAnswer" class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink/55">Coeficiente c</label>
+              <input id="cAnswer" class="answer-input" inputmode="decimal" autocomplete="off" placeholder="Ex.: 3" />
+            </div>
+            <div id="rootsField">
+              <label for="rootsAnswer" class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink/55">Raízes</label>
+              <input id="rootsAnswer" class="answer-input" autocomplete="off" placeholder="Ex.: 1 e 3" />
+            </div>
+          </div>
+          <div id="vertexField">
+            <label for="vertexAnswer" class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink/55">Vértice (xᵥ, yᵥ)</label>
+            <input id="vertexAnswer" class="answer-input" autocomplete="off" placeholder="Ex.: (2, -1)" />
+          </div>
+
+          <div id="feedback" class="hidden rounded-2xl p-3 text-sm" role="status" aria-live="polite"></div>
+
+          <div class="grid grid-cols-[auto_1fr] gap-2 pt-1">
+            <button type="button" id="hintBtn" class="rounded-xl border border-ink/10 px-4 py-3 text-sm font-bold transition hover:bg-mist">Dica</button>
+            <button type="submit" id="checkBtn" class="rounded-xl bg-ink px-5 py-3 text-sm font-bold text-white shadow-lg shadow-ink/15 transition hover:-translate-y-0.5 hover:bg-[#25496f]">Verificar resposta</button>
+          </div>
+        </form>
+      </aside>
+
+      <div class="overflow-hidden rounded-[28px] border border-white bg-white/90 shadow-card backdrop-blur">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 px-5 py-4">
+          <div>
+            <h2 class="font-extrabold">Plano cartesiano</h2>
+            <p id="graphInstruction" class="text-xs text-ink/50">Observe a parábola, suas raízes e seu vértice.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="resetPointsBtn" class="hidden rounded-xl border border-ink/10 bg-white px-3 py-2 text-xs font-bold hover:bg-mist">Limpar pontos</button>
+            <button id="newChallengeBtn" class="rounded-xl bg-coral px-4 py-2 text-xs font-bold text-white shadow-md shadow-coral/20 transition hover:-translate-y-0.5">Novo desafio</button>
+          </div>
+        </div>
+        <div class="relative p-3 sm:p-5">
+          <canvas id="graphCanvas" class="w-full rounded-2xl bg-[#FBFCFC]" aria-label="Gráfico cartesiano interativo"></canvas>
+          <div id="pointBadge" class="pointer-events-none absolute left-8 top-8 hidden rounded-xl bg-ink px-3 py-2 text-xs font-bold text-white shadow-lg"></div>
+        </div>
+        <div class="grid gap-px border-t border-ink/10 bg-ink/10 sm:grid-cols-3">
+          <div class="bg-white px-5 py-4">
+            <span class="text-xs font-semibold text-ink/45">Lembrete visual</span>
+            <p class="mt-1 text-sm font-bold text-teal">a &gt; 0: concavidade para cima ∪</p>
+          </div>
+          <div class="bg-white px-5 py-4">
+            <span class="text-xs font-semibold text-ink/45">Intercepto vertical</span>
+            <p class="mt-1 text-sm font-bold">c = onde a parábola corta o eixo y</p>
+          </div>
+          <div class="bg-white px-5 py-4">
+            <span class="text-xs font-semibold text-ink/45">Eixo de simetria</span>
+            <p class="mt-1 text-sm font-bold text-coral">xᵥ = −b ÷ 2a</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="conceptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="concept-dialog w-full max-w-5xl rounded-[28px] bg-white p-5 shadow-2xl sm:p-6">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3"><span class="text-3xl">🧭</span><h2 class="text-2xl font-extrabold">O mapa da função quadrática</h2></div>
+        <button id="closeModal" class="grid h-10 w-10 place-items-center rounded-full bg-ink/5 text-xl hover:bg-ink/10" aria-label="Fechar">×</button>
+      </div>
+      <div class="concept-content mt-4 text-sm leading-relaxed text-ink/70">
+        <div class="formula-card rounded-2xl bg-mist p-4 text-center text-xl font-extrabold text-ink">
+          \(f(x)=ax^2+bx+c,\quad a\ne0\)
+        </div>
+
+        <section class="concept-item concept-item-coral">
+          <h3><span class="concept-symbol">a</span> Concavidade</h3>
+          <p>O sinal de <em>a</em> define a abertura: para cima se <em>a &gt; 0</em> e para baixo se <em>a &lt; 0</em>.</p>
+          <div class="concept-equation">\(a>0:\cup\quad a&lt;0:\cap\)</div>
+        </section>
+
+        <section class="concept-item concept-item-teal">
+          <h3><span class="concept-symbol">Δ</span> Raízes</h3>
+          <p>São os valores de <em>x</em> para os quais <em>f(x)=0</em>. O discriminante indica quantas raízes reais existem.</p>
+          <div class="concept-equation">\(\displaystyle x=\frac{-b\pm\sqrt{\Delta}}{2a}\)</div>
+        </section>
+
+        <section class="concept-item concept-item-ink">
+          <h3><span class="concept-symbol">V</span> Vértice</h3>
+          <p>É o ponto de mínimo ou máximo da parábola e fica sobre o eixo de simetria.</p>
+          <div class="concept-equation concept-equation-steps">
+            <span>\(\displaystyle x_v=-\frac{b}{2a}\)</span>
+            <span>\(\displaystyle y_v=-\frac{\Delta}{4a}\)</span>
+          </div>
+        </section>
+      </div>
+      <button id="understoodBtn" class="mt-4 w-full rounded-xl bg-ink py-3 font-bold text-white">Entendi, vamos praticar</button>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
